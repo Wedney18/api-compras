@@ -81,7 +81,7 @@ O workflow `.github/workflows/api-tests.yml` executa em pull requests abertos, r
 - Especificação OpenAPI JSON: `http://localhost:3000/api-docs.json`
 - Health check: `http://localhost:3000/health`
 
-As credenciais de demonstração são definidas em `src/server/seed.js` e referenciadas pelo `.env.example`; o Swagger não inclui esses dados.
+As credenciais de demonstração são definidas em `src/server/seed.js` e referenciadas pelo `.env.example`, o Swagger não inclui esses dados.
 
 ## Notas finais
 
