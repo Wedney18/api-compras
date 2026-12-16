@@ -66,21 +66,22 @@ O catálogo inicial contém Café em grãos (`produto-cafe`), Chá verde (`produ
 
 Instale as dependências com `npm install` e execute `npm test`. A suíte usa Mocha e Chai, carrega os casos de `test/compras/data.json` e gera o relatório HTML Mochawesome em `test/reports/api.html`.
 
-Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam o banco em memória. Se `TEST_API_BASE_URL` apontar para `localhost` ou um endereço loopback, a suíte usa essa API já iniciada; outros hosts são recusados porque há casos que alteram dados.
+Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam o banco em memória. Se `TEST_API_BASE_URL` apontar para `localhost` ou um endereço loopback, a suíte usa essa API já iniciada, outros hosts são recusados porque há casos que alteram dados.
 
 Para executar sem gerar o relatório HTML, use `npm run test:spec`.
 
 ## Testes de performance com k6
 
-Instale o k6 separadamente e configure `TEST_USER_EMAIL`, `TEST_USER_PASSWORD` e `TEST_REGISTER_PASSWORD` no `.env` (as mesmas variáveis usadas pela suíte funcional). Execute:
+Instale o k6 separadamente e configure `TEST_USER_EMAIL`, `TEST_USER_PASSWORD` e `TEST_REGISTER_PASSWORD` no `.env` (as mesmas variáveis usadas pela suíte funcional). 
 
+Execute:
 ```bash
 npm run test:performance
 ```
 
-O comando inicia uma instância efêmera da API ligada somente a `127.0.0.1`, executa o k6 e encerra essa instância ao terminar; não usa nem altera um servidor que já esteja em execução. O perfil sobe de 0 para 50 usuários virtuais em 5 segundos, sustenta a carga por 1 minuto e então reduz para 0 em 5 segundos. Cada VU registra um usuário e cria uma compra apenas uma vez; as demais operações são repetidas durante a sustentação.
+O comando inicia uma instância efêmera da API ligada somente a `127.0.0.1`, executa o k6 e encerra essa instância ao terminar, não usa nem altera um servidor que já esteja em execução. O perfil sobe de 0 para 50 usuários virtuais em 5 segundos, sustenta a carga por 1 minuto e então reduz para 0 em 5 segundos. Cada VU registra um usuário e cria uma compra apenas uma vez, as demais operações são repetidas durante a sustentação.
 
-São medidas as operações 2XX de saúde, cadastro, login, listagem e consulta de produtos, e listagem, criação e consulta de compras. O threshold de cada operação é p95 abaixo de 200 ms. O processo falha se um threshold ou uma verificação de status falhar. O relatório HTML e o resumo numérico são gravados em `k6/reports/api-performance.html` e exibidos no terminal; relatórios gerados não são versionados.
+São medidas as operações 2XX de saúde, cadastro, login, listagem e consulta de produtos, e listagem, criação e consulta de compras. O threshold de cada operação é p95 abaixo de 200 ms. O processo falha se um threshold ou uma verificação de status falhar. O relatório HTML e o resumo numérico são gravados em `k6/reports/api-performance.html` e exibidos no terminal, relatórios gerados não são versionados.
 
 ## Pipeline do GitHub Actions
 
