@@ -66,9 +66,13 @@ O catálogo inicial contém Café em grãos (`produto-cafe`), Chá verde (`produ
 
 Instale as dependências com `npm install` e execute `npm test`. A suíte usa Mocha e Chai, carrega os casos de `test/compras/data.json` e gera o relatório HTML Mochawesome em `test/reports/api.html`.
 
-Os testes iniciam a aplicação em uma porta local efemera e usam o banco em memória sem alterar um servidor externo. Copie `.env.example` para `.env` e defina um segredo JWT local. As credenciais de teste do exemplo correspondem as contas carregadas por `src/server/seed.js`, se voce alterá-las, atualize tambem os dados de seed. O arquivo `.env` não deve ser versionado.
+Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam o banco em memória. Se `TEST_API_BASE_URL` apontar para `localhost` ou um endereço loopback, a suíte usa essa API já iniciada; outros hosts são recusados porque há casos que alteram dados.
 
 Para executar sem gerar o relatório HTML, use `npm run test:spec`.
+
+## Pipeline do GitHub Actions
+
+O workflow `.github/workflows/api-tests.yml` executa em pull requests abertos, reabertos ou atualizados com destino à `main`, e também em pushes para essa branch. Ele instala as dependências com `npm ci`, inicia a API, consulta `/health` a cada segundo até ela ficar pronta e executa `npm test`. A verificação obrigatória `API tests` deve estar habilitada nas regras de proteção da branch `main` para impedir o merge quando o job falhar.
 
 ## URLs importantes
 
@@ -77,11 +81,10 @@ Para executar sem gerar o relatório HTML, use `npm run test:spec`.
 - Especificação OpenAPI JSON: `http://localhost:3000/api-docs.json`
 - Health check: `http://localhost:3000/health`
 
-As credenciais e demais dados de demonstração estao documentados somente neste README, não no Swagger.
+As credenciais de demonstração são definidas em `src/server/seed.js` e referenciadas pelo `.env.example`; o Swagger não inclui esses dados.
 
 ## Notas finais
 
 - O armazenamento em memória é destinado a desenvolvimento e demonstração, reiniciar o processo apaga as alteracões feitas durante a execução.
 - Senhas são armazenadas como hashes usando `scrypt`, não são retornadas pela API.
 - Os logs são emitidos em JSON para stdout e incluem eventos de server, controllers, middlewares, services, models e repositories. Dados de senha e tokens não são registrados.
-- Testes automatizados não foram incluídos.

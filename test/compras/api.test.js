@@ -10,8 +10,6 @@ import { login } from './helpers/login.js';
 dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) });
 
 const testData = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
-const { default: app } = await import('../../src/server/app.js');
-const { seedDatabase } = await import('../../src/server/seed.js');
 
 function getCredentials(user) {
   const email = process.env[user.emailEnv];
@@ -51,12 +49,22 @@ describe('API de compras', function () {
       throw new Error(`Configure ${testData.users.registration.passwordEnv} no arquivo .env.`);
     }
 
-    seedDatabase();
-    server = await new Promise((resolve, reject) => {
-      const localServer = app.listen(0, '127.0.0.1', () => resolve(localServer));
-      localServer.once('error', reject);
-    });
-    baseUrl = `http://127.0.0.1:${server.address().port}`;
+    if (process.env.TEST_API_BASE_URL) {
+      const configuredUrl = new URL(process.env.TEST_API_BASE_URL);
+      if (!['localhost', '127.0.0.1', '[::1]'].includes(configuredUrl.hostname)) {
+        throw new Error('TEST_API_BASE_URL deve apontar para loopback; a suite executa operacoes mutaveis.');
+      }
+      baseUrl = configuredUrl.toString().replace(/\/$/, '');
+    } else {
+      const { default: app } = await import('../../src/server/app.js');
+      const { seedDatabase } = await import('../../src/server/seed.js');
+      seedDatabase();
+      server = await new Promise((resolve, reject) => {
+        const localServer = app.listen(0, '127.0.0.1', () => resolve(localServer));
+        localServer.once('error', reject);
+      });
+      baseUrl = `http://127.0.0.1:${server.address().port}`;
+    }
 
     try {
       primaryAuth = await login(baseUrl, testData.paths.login, primaryCredentials);
@@ -70,8 +78,10 @@ describe('API de compras', function () {
       demoPurchaseId = purchases.body.purchases[0].id;
       expect(demoPurchaseId).to.be.a('string').and.not.empty;
     } catch (error) {
-      await closeServer(server);
-      server = undefined;
+      if (server) {
+        await closeServer(server);
+        server = undefined;
+      }
       throw error;
     }
   });

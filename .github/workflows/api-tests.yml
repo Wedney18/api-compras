@@ -1,0 +1,65 @@
+name: API tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    name: API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PORT: 3000
+      JWT_SECRET: api-compras-github-actions-test-only
+      JWT_EXPIRES_IN: 1h
+      TEST_API_BASE_URL: http://127.0.0.1:3000
+      TEST_USER_EMAIL: ana@example.com
+      TEST_USER_PASSWORD: compras123
+      TEST_SECONDARY_USER_EMAIL: bruno@example.com
+      TEST_SECONDARY_USER_PASSWORD: compras123
+      TEST_REGISTER_PASSWORD: senha-api-test-123
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start API
+        run: npm start > /tmp/api-compras.log 2>&1 &
+
+      - name: Wait for API health
+        shell: bash
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --max-time 1 "$TEST_API_BASE_URL/health" > /dev/null; then
+              echo "API is healthy."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "API did not become healthy within 60 seconds."
+          cat /tmp/api-compras.log
+          exit 1
+
+      - name: Run API tests
+        run: npm test
