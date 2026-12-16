@@ -8,7 +8,8 @@
     "start": "node src/server/index.js",
     "dev": "node --watch src/server/index.js",
     "test": "mocha \"test/**/*.test.js\" --timeout 10000 --reporter mochawesome --reporter-options reportDir=test/reports,reportFilename=api,quiet=true,html=true,json=false",
-    "test:spec": "mocha \"test/**/*.test.js\" --timeout 10000"
+    "test:spec": "mocha \"test/**/*.test.js\" --timeout 10000",
+    "test:performance": "node k6/run.js"
   },
   "engines": {
     "node": ">=18"
