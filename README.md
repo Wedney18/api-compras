@@ -66,7 +66,7 @@ O catálogo inicial contém Café em grãos (`produto-cafe`), Chá verde (`produ
 
 Instale as dependências com `npm install` e execute `npm test`. A suíte usa Mocha e Chai, carrega os casos de `test/compras/data.json` e gera o relatório HTML Mochawesome em `test/reports/api.html`.
 
-Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam o banco em memória. Se `TEST_API_BASE_URL` apontar para `localhost` ou um endereço loopback, a suíte usa essa API já iniciada, outros hosts são recusados porque há casos que alteram dados.
+Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam o banco em memória. Se `TEST_API_BASE_URL` apontar para `localhost` ou um endereço loopback, a suíte usa essa API já iniciada. Outros hosts são recusados porque há casos que alteram dados.
 
 Para executar sem gerar o relatório HTML, use `npm run test:spec`.
 
