@@ -1,0 +1,36 @@
+{
+  "paths": {
+    "health": "/health",
+    "register": "/api/auth/register",
+    "login": "/api/auth/login",
+    "products": "/api/products",
+    "productById": "/api/products/{id}",
+    "purchases": "/api/purchases",
+    "purchaseById": "/api/purchases/{id}"
+  },
+  "statuses": {
+    "health": 200,
+    "register": 201,
+    "login": 200,
+    "products": 200,
+    "product": 200,
+    "purchases": 200,
+    "purchase": 201
+  },
+  "products": {
+    "ids": [
+      "produto-cafe",
+      "produto-cha",
+      "produto-caneca",
+      "produto-livro"
+    ],
+    "detailId": "produto-cafe"
+  },
+  "purchase": {
+    "quantity": 1
+  },
+  "registration": {
+    "name": "Usuario de performance API",
+    "emailPrefix": "k6-performance"
+  }
+}
