@@ -1,6 +1,6 @@
 # API de Compras
 
-API REST em JavaScript e Express para cadastro de usuarios, consulta de produtos e realizacao de compras autenticadas por JWT.
+API REST em JavaScript e Express para cadastro de usuários, consulta de produtos e realização de compras autenticadas por JWT.
 
 ## Como instalar e executar
 
@@ -11,24 +11,24 @@ npm install
 npm start
 ```
 
-O servidor inicia em `http://localhost:3000`. Para desenvolvimento com reinicio automatico, use `npm run dev`.
+O servidor inicia em `http://localhost:3000`. Para desenvolvimento com reinício automático, use `npm run dev`.
 
-Configure as variaveis de ambiente `PORT`, `JWT_SECRET` e `JWT_EXPIRES_IN` conforme `.env.example`. Em ambientes diferentes de desenvolvimento, defina um `JWT_SECRET` forte e exclusivo. Os dados sao mantidos somente na memoria e voltam aos valores de demonstracao quando o processo reinicia.
+Configure as variáveis de ambiente `PORT`, `JWT_SECRET` e `JWT_EXPIRES_IN` conforme `.env.example`. Em ambientes diferentes de desenvolvimento, defina um `JWT_SECRET` forte e exclusivo. Os dados são mantidos somente na memória e voltam aos valores de demonstração quando o processo reinicia.
 
-## Organizacao
+## Organização
 
-- `src/server`: inicializacao da API e carga dos dados de demonstracao.
-- `src/controllers`: definicao direta das rotas e verbos HTTP.
-- `src/middlewares`: autenticacao, tratamento de erros e adaptador para handlers assincronos.
-- `src/services`: regras de negocio.
-- `src/models`: entidades e erro de aplicacao.
-- `src/repositories`: armazenamento em memoria.
+- `src/server`: inicialização da API e carga dos dados de demonstração.
+- `src/controllers`: definição direta das rotas e verbos HTTP.
+- `src/middlewares`: autenticação, tratamento de erros e adaptador para handlers assíncronos.
+- `src/services`: regras de negócio.
+- `src/models`: entidades e erro de aplicação.
+- `src/repositories`: armazenamento em memória.
 - `src/utils`: logging estruturado por camada.
-- `swagger.js`: especificacao OpenAPI 3.
+- `swagger.js`: especificação OpenAPI 3.
 
 ## Endpoints
 
-| Metodo | Rota | Autenticacao | Descricao |
+| Método | Rota | Autenticação | Descrição |
 | --- | --- | --- | --- |
 | GET | `/health` | Nao | Estado e disponibilidade da API |
 | POST | `/api/auth/register` | Nao | Cadastra usuario e retorna usuario e JWT |
