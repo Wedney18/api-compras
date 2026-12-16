@@ -1,0 +1,7 @@
+node_modules/
+.env
+npm-debug.log*
+test/reports/
+relatórios/
+relatorio-controle-acesso-compras.md
+relatorio-validacao-json-schema.md

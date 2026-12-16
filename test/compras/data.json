@@ -1,0 +1,91 @@
+{
+  "users": {
+    "primary": {
+      "name": "Ana Compradora",
+      "emailEnv": "TEST_USER_EMAIL",
+      "passwordEnv": "TEST_USER_PASSWORD"
+    },
+    "secondary": {
+      "name": "Bruno Comprador",
+      "emailEnv": "TEST_SECONDARY_USER_EMAIL",
+      "passwordEnv": "TEST_SECONDARY_USER_PASSWORD"
+    },
+    "registration": {
+      "name": "Usuario de teste API",
+      "emailPrefix": "api-test",
+      "passwordEnv": "TEST_REGISTER_PASSWORD"
+    },
+    "invalidPassword": "senha-incorreta"
+  },
+  "products": {
+    "expectedIds": [
+      "produto-cafe",
+      "produto-cha",
+      "produto-caneca",
+      "produto-livro"
+    ],
+    "existingId": "produto-cafe",
+    "missingId": "nao-existe"
+  },
+  "purchases": {
+    "expectedSeedTotal": 90.79,
+    "validExpectedTotal": 32.9,
+    "validRequest": {
+      "items": [
+        {
+          "productId": "produto-cafe",
+          "quantity": 1
+        }
+      ]
+    },
+    "emptyRequest": {
+      "items": []
+    },
+    "missingProductRequest": {
+      "items": [
+        {
+          "productId": "nao-existe",
+          "quantity": 1
+        }
+      ]
+    },
+    "missingPurchaseId": "nao-existe"
+  },
+  "paths": {
+    "health": "/health",
+    "register": "/api/auth/register",
+    "login": "/api/auth/login",
+    "products": "/api/products",
+    "productById": "/api/products/{id}",
+    "purchases": "/api/purchases",
+    "purchaseById": "/api/purchases/{id}"
+  },
+  "expected": {
+    "healthStatus": "ok",
+    "status": {
+      "health": 200,
+      "register": 201,
+      "invalidRequest": 400,
+      "duplicateUser": 409,
+      "login": 200,
+      "invalidCredentials": 401,
+      "products": 200,
+      "product": 200,
+      "readPurchase": 200,
+      "notFound": 404,
+      "purchases": 200,
+      "unauthenticated": 401,
+      "purchase": 201
+    },
+    "errors": {
+      "registerInvalid": "Informe name, email e password com pelo menos 8 caracteres.",
+      "duplicateUser": "Este e-mail ja esta cadastrado.",
+      "invalidCredentials": "E-mail ou senha invalidos.",
+      "productNotFound": "Produto nao encontrado.",
+      "purchaseProductNotFound": "Produto nao-existe nao encontrado.",
+      "missingToken": "Token de autenticacao obrigatorio.",
+      "emptyPurchase": "A compra deve conter ao menos um produto.",
+      "missingPurchase": "Compra nao encontrada."
+    }
+  }
+}
