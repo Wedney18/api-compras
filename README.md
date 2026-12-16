@@ -30,16 +30,16 @@ Configure as variáveis de ambiente `PORT`, `JWT_SECRET` e `JWT_EXPIRES_IN` conf
 
 | Método | Rota | Autenticação | Descrição |
 | --- | --- | --- | --- |
-| GET | `/health` | Nao | Estado e disponibilidade da API |
-| POST | `/api/auth/register` | Nao | Cadastra usuario e retorna usuario e JWT |
-| POST | `/api/auth/login` | Nao | Autentica usuario e retorna usuario e JWT |
-| GET | `/api/products` | Nao | Lista produtos |
-| GET | `/api/products/:id` | Nao | Consulta um produto |
+| GET | `/health` | Não | Estado e disponibilidade da API |
+| POST | `/api/auth/register` | Não | Cadastra usuário e retorna usuário e JWT |
+| POST | `/api/auth/login` | Não | Autentica usuário e retorna usuário e JWT |
+| GET | `/api/products` | Náo | Lista produtos |
+| GET | `/api/products/:id` | Náo | Consulta um produto |
 | POST | `/api/purchases` | JWT | Realiza uma compra |
-| GET | `/api/purchases` | JWT | Lista as compras do usuario autenticado |
-| GET | `/api/purchases/:id` | JWT | Consulta uma compra propria |
+| GET | `/api/purchases` | JWT | Lista as compras do usuário autenticado |
+| GET | `/api/purchases/:id` | JWT | Consulta uma compra própria |
 
-Para rotas protegidas, envie `Authorization: Bearer <token>`. O cadastro exige `name`, `email` e `password` com no minimo 8 caracteres. Para realizar uma compra, envie uma lista nao vazia de itens:
+Para rotas protegidas, envie `Authorization: Bearer <token>`. O cadastro exige `name`, `email` e `password` com no mínimo 8 caracteres. Para realizar uma compra, envie uma lista não vazia de itens:
 
 ```json
 {
@@ -49,39 +49,39 @@ Para rotas protegidas, envie `Authorization: Bearer <token>`. O cadastro exige `
 }
 ```
 
-O preco e o total da compra sao registrados no momento da compra. A API valida quantidades inteiras positivas; os produtos de demonstracao nao decrementam estoque.
+O preço e o total da compra são registrados no momento da compra. A API valida quantidades inteiras positivas. Os produtos de demonstração não decrementam estoque.
 
 ## Dados de teste
 
-Contas para demonstracao:
+Contas para demonstração:
 
 | E-mail | Senha |
 | --- | --- |
 | `ana@example.com` | `compras123` |
 | `bruno@example.com` | `compras123` |
 
-O catalogo inicial contem Cafe em graos (`produto-cafe`), Cha verde (`produto-cha`), Caneca ceramica (`produto-caneca`) e Caderno pautado (`produto-livro`). Uma compra de exemplo pertence a conta da Ana.
+O catálogo inicial contém Café em grãos (`produto-cafe`), Chá verde (`produto-cha`), Caneca cerâmica (`produto-caneca`) e Caderno pautado (`produto-livro`). Uma compra de exemplo pertence à conta da Ana.
 
 ## Testes automatizados de API
 
-Instale as dependencias com `npm install` e execute `npm test`. A suite usa Mocha e Chai, carrega os casos de `test/compras/data.json` e gera o relatorio HTML Mochawesome em `test/reports/api.html`.
+Instale as dependências com `npm install` e execute `npm test`. A suíte usa Mocha e Chai, carrega os casos de `test/compras/data.json` e gera o relatório HTML Mochawesome em `test/reports/api.html`.
 
-Os testes iniciam a aplicacao em uma porta local efemera e usam o banco em memoria sem alterar um servidor externo. Copie `.env.example` para `.env` e defina um segredo JWT local. As credenciais de teste do exemplo correspondem as contas carregadas por `src/server/seed.js`; se voce altera-las, atualize tambem os dados de seed. O arquivo `.env` nao deve ser versionado.
+Os testes iniciam a aplicação em uma porta local efemera e usam o banco em memória sem alterar um servidor externo. Copie `.env.example` para `.env` e defina um segredo JWT local. As credenciais de teste do exemplo correspondem as contas carregadas por `src/server/seed.js`, se voce alterá-las, atualize tambem os dados de seed. O arquivo `.env` não deve ser versionado.
 
-Para executar sem gerar o relatorio HTML, use `npm run test:spec`.
+Para executar sem gerar o relatório HTML, use `npm run test:spec`.
 
 ## URLs importantes
 
 - API: `http://localhost:3000`
 - Swagger UI: `http://localhost:3000/api-docs`
-- Especificacao OpenAPI JSON: `http://localhost:3000/api-docs.json`
+- Especificação OpenAPI JSON: `http://localhost:3000/api-docs.json`
 - Health check: `http://localhost:3000/health`
 
-As credenciais e demais dados de demonstracao estao documentados somente neste README, nao no Swagger.
+As credenciais e demais dados de demonstração estao documentados somente neste README, não no Swagger.
 
 ## Notas finais
 
-- O armazenamento em memoria e destinado a desenvolvimento e demonstracao; reiniciar o processo apaga as alteracoes feitas durante a execucao.
-- Senhas sao armazenadas como hashes usando `scrypt`; nao sao retornadas pela API.
-- Os logs sao emitidos em JSON para stdout e incluem eventos de server, controllers, middlewares, services, models e repositories. Dados de senha e tokens nao sao registrados.
-- Testes automatizados nao foram incluidos.
+- O armazenamento em memória é destinado a desenvolvimento e demonstração, reiniciar o processo apaga as alteracões feitas durante a execução.
+- Senhas são armazenadas como hashes usando `scrypt`, não são retornadas pela API.
+- Os logs são emitidos em JSON para stdout e incluem eventos de server, controllers, middlewares, services, models e repositories. Dados de senha e tokens não são registrados.
+- Testes automatizados não foram incluídos.
