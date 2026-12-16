@@ -70,6 +70,19 @@ Por padrão, os testes iniciam a aplicação em uma porta local efêmera e usam 
 
 Para executar sem gerar o relatório HTML, use `npm run test:spec`.
 
+## Testes de performance com k6
+
+Instale o k6 separadamente e configure `TEST_USER_EMAIL`, `TEST_USER_PASSWORD` e `TEST_REGISTER_PASSWORD` no `.env` (as mesmas variáveis usadas pela suíte funcional). 
+
+Execute:
+```bash
+npm run test:performance
+```
+
+O comando inicia uma instância efêmera da API ligada somente a `127.0.0.1`, executa o k6 e encerra essa instância ao terminar, não usa nem altera um servidor que já esteja em execução. O perfil sobe de 0 para 50 usuários virtuais em 5 segundos, sustenta a carga por 1 minuto e então reduz para 0 em 5 segundos. Cada VU registra um usuário e cria uma compra apenas uma vez, as demais operações são repetidas durante a sustentação.
+
+São medidas as operações 2XX de saúde, cadastro, login, listagem e consulta de produtos, e listagem, criação e consulta de compras. O threshold de cada operação é p95 abaixo de 200 ms. O processo falha se um threshold ou uma verificação de status falhar. O relatório HTML e o resumo numérico são gravados em `k6/reports/api-performance.html` e exibidos no terminal, relatórios gerados não são versionados.
+
 ## Pipeline do GitHub Actions
 
 O workflow `.github/workflows/api-tests.yml` executa em pull requests abertos, reabertos ou atualizados com destino à `main`, e também em pushes para essa branch. Ele instala as dependências com `npm ci`, inicia a API, consulta `/health` a cada segundo até ela ficar pronta e executa `npm test`. A verificação obrigatória `API tests` deve estar habilitada nas regras de proteção da branch `main` para impedir o merge quando o job falhar.
