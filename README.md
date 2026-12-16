@@ -17,14 +17,14 @@ Configure as variáveis de ambiente `PORT`, `JWT_SECRET` e `JWT_EXPIRES_IN` conf
 
 ## Organização
 
-- `src/server`: inicialização da API e carga dos dados de demonstração.
-- `src/controllers`: definição direta das rotas e verbos HTTP.
-- `src/middlewares`: autenticação, tratamento de erros e adaptador para handlers assíncronos.
-- `src/services`: regras de negócio.
-- `src/models`: entidades e erro de aplicação.
-- `src/repositories`: armazenamento em memória.
-- `src/utils`: logging estruturado por camada.
-- `swagger.js`: especificação OpenAPI 3.
+- `src/server`: Inicialização da API e carga dos dados de demonstração.
+- `src/controllers`: Definição direta das rotas e verbos HTTP.
+- `src/middlewares`: Autenticação, tratamento de erros e adaptador para handlers assíncronos.
+- `src/services`: Regras de negócio.
+- `src/models`: Entidades e erro de aplicação.
+- `src/repositories`: Armazenamento em memória.
+- `src/utils`: Logging estruturado por camada.
+- `swagger.js`: Especificação OpenAPI 3.
 
 ## Endpoints
 
